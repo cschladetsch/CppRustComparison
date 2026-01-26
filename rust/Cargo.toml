@@ -1,0 +1,41 @@
+[workspace]
+members = [
+    "raii",
+    "ringbuffer",
+    "async_io",
+    "string_processing",
+]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+authors = ["Performance Comparison Suite"]
+license = "MIT"
+
+[workspace.dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.35", features = ["full", "rt-multi-thread", "sync", "time", "io-util", "net", "fs"] }
+crossbeam = "0.8"
+crossbeam-utils = "0.8"
+crossbeam-queue = "0.3"
+parking_lot = "0.12"
+dhat = "0.3"
+rand = "0.8"
+rayon = "1.8"
+memmap2 = "0.9"
+bytes = "1.5"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+debug = false
+
+[profile.bench]
+lto = true
+codegen-units = 1
+opt-level = 3
+debug = true  # For profiling symbols

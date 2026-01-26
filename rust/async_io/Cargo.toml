@@ -1,0 +1,19 @@
+[package]
+name = "async_io"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace = true
+parking_lot.workspace = true
+crossbeam.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+rand.workspace = true
+
+[[bench]]
+name = "async_io_benchmark"
+harness = false

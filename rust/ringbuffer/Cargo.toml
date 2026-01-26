@@ -1,0 +1,20 @@
+[package]
+name = "ringbuffer"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+crossbeam.workspace = true
+crossbeam-utils.workspace = true
+crossbeam-queue.workspace = true
+parking_lot.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+rand.workspace = true
+
+[[bench]]
+name = "ringbuffer_benchmark"
+harness = false

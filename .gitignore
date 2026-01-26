@@ -1,0 +1,43 @@
+# Build directories
+cpp/build/
+rust/target/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Results (keep structure, ignore data)
+results/*/
+!results/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiled files
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+
+# Benchmark artifacts
+*.json
+!Cargo.toml
+!package.json
+
+# Profiling
+*.perf
+*.data
+flamegraph*.svg
+perf.data*
+cachegrind.*
+callgrind.*
+
+# Editor backups
+*~
+*.bak
