@@ -12,6 +12,7 @@ use tokio::sync::Notify;
 
 /// A bounded async channel with backpressure.
 pub struct BoundedChannel<T> {
+    #[allow(dead_code)]
     inner: Arc<ChannelInner<T>>,
 }
 
@@ -216,6 +217,7 @@ pub enum TryRecvError {
 
 /// A oneshot channel for sending a single value.
 pub struct OneshotChannel<T> {
+    #[allow(dead_code)]
     inner: Arc<OneshotInner<T>>,
 }
 

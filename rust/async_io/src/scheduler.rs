@@ -4,7 +4,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::Arc;
-use std::task::{Context, Poll, Waker};
+use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 use tokio::sync::Notify;
 
@@ -97,7 +97,6 @@ impl Default for TaskSpawner {
 /// A rate limiter for controlling task execution rate.
 pub struct RateLimiter {
     permits: Arc<tokio::sync::Semaphore>,
-    interval: Duration,
 }
 
 impl RateLimiter {
@@ -114,7 +113,7 @@ impl RateLimiter {
             }
         });
 
-        Self { permits, interval }
+        Self { permits }
     }
 
     /// Wait for a permit.

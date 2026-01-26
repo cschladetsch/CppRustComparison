@@ -1,5 +1,6 @@
 # Build directories
 cpp/build/
+cpp/build_measure_*/
 rust/target/
 
 # IDE
