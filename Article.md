@@ -8,40 +8,6 @@ The debate between C++ and Rust often devolves into ideology. Rust advocates tou
 
 This article presents a systematic comparison across four fundamental systems programming patterns: RAII resource management, lock-free data structures, async I/O pipelines, and zero-copy string processing. Each pattern was implemented idiomatically in both languages—not as direct translations, but as code a skilled practitioner of each language would write.
 
-```mermaid
-flowchart TB
-    subgraph Patterns["Benchmark Patterns"]
-        RAII["🔒 RAII<br/>Resource Management"]
-        RB["⚡ Lock-Free<br/>Ring Buffers"]
-        ASYNC["🔄 Async I/O<br/>Pipelines"]
-        STR["📝 Zero-Copy<br/>String Processing"]
-    end
-
-    subgraph CPP["C++ Implementation"]
-        CPP_RAII["unique_ptr<br/>shared_ptr<br/>ScopeGuard"]
-        CPP_RB["std::atomic<br/>acquire-release"]
-        CPP_ASYNC["C++20 coroutines<br/>co_await"]
-        CPP_STR["string_view<br/>SSO"]
-    end
-
-    subgraph Rust["Rust Implementation"]
-        RS_RAII["Drop trait<br/>Arc<br/>Ownership"]
-        RS_RB["std::sync::atomic<br/>crossbeam"]
-        RS_ASYNC["tokio<br/>async/await"]
-        RS_STR["&str slices<br/>Cow"]
-    end
-
-    RAII --> CPP_RAII & RS_RAII
-    RB --> CPP_RB & RS_RB
-    ASYNC --> CPP_ASYNC & RS_ASYNC
-    STR --> CPP_STR & RS_STR
-
-    CPP_RAII & RS_RAII --> Results["📊 Benchmark Results"]
-    CPP_RB & RS_RB --> Results
-    CPP_ASYNC & RS_ASYNC --> Results
-    CPP_STR & RS_STR --> Results
-```
-
 ## Methodology
 
 The benchmarks use Google Benchmark for C++ and Criterion for Rust, both providing statistically rigorous measurement with warm-up iterations, outlier detection, and confidence intervals. All C++ code compiles with `-O3 -march=native` (or equivalent MSVC flags), while Rust uses `--release` with LTO enabled.
@@ -117,31 +83,6 @@ sequenceDiagram
 
 Both languages should show nearly identical allocation performance—they ultimately call the same underlying allocators. The interesting differences emerge in:
 
-```mermaid
-graph LR
-    subgraph RefCount["Reference Counting Comparison"]
-        direction TB
-        CPP_RC["C++ shared_ptr<br/>2 atomics:<br/>strong + weak"]
-        RS_RC["Rust Arc<br/>1 atomic:<br/>strong only"]
-    end
-
-    subgraph Move["Move Semantics"]
-        direction TB
-        CPP_MV["C++ Move<br/>Source valid<br/>Destructor runs"]
-        RS_MV["Rust Move<br/>Bitwise copy<br/>No destructor"]
-    end
-
-    subgraph Error["Error Handling"]
-        direction TB
-        CPP_ERR["C++ try/catch<br/>Stack unwind tables<br/>2-5% overhead"]
-        RS_ERR["Rust Result<br/>Zero-cost path<br/>No overhead"]
-    end
-
-    CPP_RC -.->|"Slight edge"| RS_RC
-    CPP_MV -.->|"Faster"| RS_MV
-    CPP_ERR -.->|"Lower overhead"| RS_ERR
-```
-
 1. **Reference Counting Overhead**: C++ `shared_ptr` carries two atomic reference counts (strong and weak), while Rust's `Arc` uses one. This gives Rust a slight edge in highly contended scenarios.
 
 2. **Move Semantics**: C++ moves can be more expensive because the source object must remain in a valid state for its destructor. Rust moves are bitwise copies with no destructor call on the source.
@@ -162,30 +103,6 @@ Lock-free data structures are the proving ground for low-level performance. We b
 
 ### Implementation Differences
 
-```mermaid
-graph TB
-    subgraph SPSC["SPSC Ring Buffer"]
-        direction LR
-        P1["Producer"] -->|"push()"| H["Head<br/>(atomic)"]
-        H --> BUF1[("Circular<br/>Buffer")]
-        BUF1 --> T["Tail<br/>(atomic)"]
-        T -->|"pop()"| C1["Consumer"]
-    end
-
-    subgraph MPMC["MPMC Ring Buffer"]
-        direction LR
-        P2["Producer 1"] --> SEQ["Sequence<br/>Numbers"]
-        P3["Producer 2"] --> SEQ
-        SEQ --> BUF2[("Circular<br/>Buffer<br/>+ CAS")]
-        BUF2 --> C2["Consumer 1"]
-        BUF2 --> C3["Consumer 2"]
-    end
-
-    subgraph Cache["Cache Line Optimization"]
-        PAD["alignas(64)<br/>#[repr(align(64))]<br/><br/>Prevents false sharing"]
-    end
-```
-
 **C++ (`cpp/ringbuffer/`)**: Three implementations—`SPSCRingBuffer` using acquire-release semantics, `MPMCRingBuffer` with sequence numbers, and `BoundedMPMCQueue` using turn-based synchronization. All use `alignas(64)` for cache line padding.
 
 **Rust (`rust/ringbuffer/`)**: Mirrors the C++ structure with `SpscRingBuffer` and `MpmcRingBuffer`. Also benchmarks against `crossbeam::queue::ArrayQueue` for comparison with a battle-tested Rust implementation.
@@ -193,21 +110,6 @@ graph TB
 ### Expected Results
 
 This is where the languages should be closest—both compile to the same CPU instructions for atomic operations.
-
-```mermaid
-graph TD
-    subgraph Ordering["Memory Ordering Overhead"]
-        REL["Relaxed<br/>~1 cycle"]
-        ACQ["Acquire-Release<br/>~1-2 cycles"]
-        SEQ["SeqCst<br/>~10-100 cycles"]
-        REL --> ACQ --> SEQ
-    end
-
-    subgraph FalseSharing["False Sharing Impact"]
-        UNPAD["Unpadded Atomics<br/>Cache line bouncing<br/>3-10x slower"]
-        PADDED["64-byte Aligned<br/>No contention<br/>Full speed"]
-    end
-```
 
 1. **Memory Ordering Syntax**: C++ uses `std::memory_order_acquire` as a parameter; Rust uses `Ordering::Acquire`. Same codegen, different syntax.
 
@@ -263,26 +165,6 @@ flowchart TB
 
 This pattern shows the largest divergence:
 
-```mermaid
-graph LR
-    subgraph Metrics["Performance Characteristics"]
-        direction TB
-        TC["Task Creation<br/>C++ ≈ Rust<br/>±20%"]
-        SR["Suspend/Resume<br/>C++ 10-30% faster"]
-        RT["Runtime Throughput<br/>Tokio 20-40% faster"]
-        MEM["Memory/Task<br/>C++ 1.5-2x smaller"]
-    end
-
-    TC --> Winner1["Tie"]
-    SR --> Winner2["C++ Wins"]
-    RT --> Winner3["Rust Wins"]
-    MEM --> Winner4["C++ Wins"]
-
-    style Winner2 fill:#cce5ff
-    style Winner3 fill:#ffe5cc
-    style Winner4 fill:#cce5ff
-```
-
 1. **Task Creation**: C++ coroutines allocate a coroutine frame on each invocation. Tokio's task spawning has similar overhead but benefits from a specialized allocator. Expect comparable performance (within 20%).
 
 2. **Suspend/Resume**: C++ coroutines compile to state machines with direct jumps. Tokio's futures are polled by the executor. C++ has an edge here—our `BM_CoroutineSuspendResume` shows 10-30% lower overhead than equivalent Rust async code.
@@ -305,31 +187,6 @@ String handling reveals each language's philosophy:
 
 ### Implementation Differences
 
-```mermaid
-graph TB
-    subgraph StringTypes["String Type Comparison"]
-        direction LR
-        subgraph CPP_STR["C++"]
-            STD_STR["std::string<br/>Owned, SSO"]
-            STR_VIEW["string_view<br/>Borrowed, no alloc"]
-        end
-
-        subgraph RS_STR["Rust"]
-            STRING["String<br/>Owned, no SSO"]
-            STR_SLICE["&str<br/>Borrowed, no alloc"]
-            COW["Cow<str><br/>Copy-on-write"]
-        end
-    end
-
-    subgraph SSO["Small String Optimization"]
-        SSO_ON["C++ SSO Active<br/>≤22 chars inline<br/>No heap allocation"]
-        SSO_OFF["Rust: Always heap<br/>for owned strings"]
-    end
-
-    STD_STR --> SSO_ON
-    STRING --> SSO_OFF
-```
-
 **C++ (`cpp/string_processing/`)**: Leverages `std::string_view` for zero-copy operations, `std::from_chars` for allocation-free parsing, and custom `CSVParser` that returns views into the source data.
 
 **Rust (`rust/string_processing/`)**: Uses `&str` slices (Rust's equivalent to string_view), `Cow<str>` for copy-on-write semantics, and similar zero-copy `CsvParser` and `JsonPathAccessor` types.
@@ -337,15 +194,6 @@ graph TB
 ### Expected Results
 
 String processing is where idioms matter most:
-
-```mermaid
-xychart-beta
-    title "Relative Performance by Operation"
-    x-axis ["View Create", "Small String", "Large String", "CSV Parse", "JSON Access"]
-    y-axis "Relative Speed (higher = faster)" 0 --> 3
-    bar [1.0, 2.5, 1.0, 1.0, 1.0]
-    bar [1.0, 1.0, 1.0, 1.0, 1.05]
-```
 
 1. **View Creation**: Both `std::string_view` and `&str` are pointer-length pairs with identical performance. Our benchmarks confirm this—`BM_StringViewCreation` and the Rust equivalent show identical throughput.
 
@@ -367,20 +215,7 @@ Performance isn't just runtime. Compile and link times shape developer iteration
 
 ### Typical Drivers
 
-```mermaid
-flowchart LR
-    subgraph CPP["C++ Build Time Drivers"]
-        INC["Include fanout<br/>template instantiation"]
-        PCH["Precompiled headers<br/>unity builds"]
-        LINK["Linker throughput<br/>LTO/ThinLTO"]
-    end
-
-    subgraph RS["Rust Build Time Drivers"]
-        MONO["Monomorphization<br/>generics expansion"]
-        CRATE["Crate graph depth<br/>feature flags"]
-        INCR["Incremental compiler<br/>build cache"]
-    end
-```
+Typical drivers include C++ header fanout and template instantiation costs, while Rust is most affected by monomorphization, crate graph depth, and incremental compilation cache hits.
 
 ### Measured Results (Local)
 
@@ -396,40 +231,6 @@ These numbers are machine- and toolchain-specific, but they reflect the same pat
 ## Conclusions
 
 After implementing and benchmarking these patterns, several conclusions emerge:
-
-```mermaid
-pie showData
-    title "Benchmark Outcomes Distribution"
-    "C++ Faster" : 25
-    "Rust Faster" : 25
-    "Tie (within 5%)" : 50
-```
-
-```mermaid
-graph TB
-    subgraph Winners["Performance Summary"]
-        direction TB
-
-        subgraph CPP_Wins["🔵 C++ Wins"]
-            CW1["SSO for short strings"]
-            CW2["Raw coroutine overhead"]
-            CW3["Custom memory layouts"]
-        end
-
-        subgraph Rust_Wins["🟠 Rust Wins"]
-            RW1["Tokio vs custom executors"]
-            RW2["Arc vs shared_ptr"]
-            RW3["Guaranteed move semantics"]
-        end
-
-        subgraph Tie["⚪ Tie"]
-            T1["Lock-free atomics"]
-            T2["Zero-copy string views"]
-            T3["Memory allocation"]
-            T4["Memory-mapped files"]
-        end
-    end
-```
 
 **C++ Wins:**
 - Small String Optimization for short string-heavy workloads
@@ -448,27 +249,6 @@ graph TB
 - Memory-mapped file operations
 
 **The Real Answer:**
-
-```mermaid
-mindmap
-    root((Language Choice))
-        Performance
-            Under 10% difference
-            Often under 5%
-            Hardware-bound operations identical
-        Team Factors
-            Existing expertise
-            Hiring availability
-            Training investment
-        Ecosystem
-            Existing codebase
-            Library availability
-            Build system preference
-        Safety
-            Borrow checker catches bugs
-            Eliminates data races
-            Memory safety guarantees
-```
 
 For most systems programming tasks, the performance difference is under 10%—often under 5%. The choice between C++ and Rust should be driven by:
 - Team expertise and hiring
