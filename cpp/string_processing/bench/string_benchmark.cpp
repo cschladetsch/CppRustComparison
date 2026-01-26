@@ -35,9 +35,7 @@ static std::string generate_random_string(size_t len) {
     return result;
 }
 
-//=============================================================================
 // String View vs String Benchmarks
-//=============================================================================
 
 static void BM_StringCopy(benchmark::State& state) {
     std::string source = generate_random_string(state.range(0));
@@ -64,9 +62,7 @@ static void BM_StringViewCreation(benchmark::State& state) {
 BENCHMARK(BM_StringCopy)->Range(16, 1 << 20);
 BENCHMARK(BM_StringViewCreation)->Range(16, 1 << 20);
 
-//=============================================================================
 // SSO Benchmarks
-//=============================================================================
 
 static void BM_SSO_SmallString(benchmark::State& state) {
     for (auto _ : state) {
@@ -98,9 +94,7 @@ BENCHMARK(BM_SSO_SmallString);
 BENCHMARK(BM_SSO_LargeString);
 BENCHMARK(BM_SSO_Check);
 
-//=============================================================================
 // Split Benchmarks
-//=============================================================================
 
 static void BM_Split_ZeroCopy(benchmark::State& state) {
     std::string data;
@@ -144,9 +138,7 @@ static void BM_Split_Allocating(benchmark::State& state) {
 BENCHMARK(BM_Split_ZeroCopy)->Range(4, 1024);
 BENCHMARK(BM_Split_Allocating)->Range(4, 1024);
 
-//=============================================================================
 // CSV Parsing Benchmarks
-//=============================================================================
 
 static void BM_CSV_Parse_ZeroCopy(benchmark::State& state) {
     std::string csv_data = generate_csv_data(state.range(0), 10);
@@ -197,9 +189,7 @@ static void BM_CSV_Parse_Allocating(benchmark::State& state) {
 BENCHMARK(BM_CSV_Parse_ZeroCopy)->Range(10, 10000);
 BENCHMARK(BM_CSV_Parse_Allocating)->Range(10, 10000);
 
-//=============================================================================
 // String Interning Benchmarks
-//=============================================================================
 
 static void BM_StringIntern(benchmark::State& state) {
     std::vector<std::string> strings;
@@ -220,9 +210,7 @@ static void BM_StringIntern(benchmark::State& state) {
 
 BENCHMARK(BM_StringIntern)->Range(100, 10000);
 
-//=============================================================================
 // Trim Benchmarks
-//=============================================================================
 
 static void BM_Trim_ZeroCopy(benchmark::State& state) {
     std::vector<std::string> strings;
@@ -242,9 +230,7 @@ static void BM_Trim_ZeroCopy(benchmark::State& state) {
 
 BENCHMARK(BM_Trim_ZeroCopy);
 
-//=============================================================================
 // Integer Parsing Benchmarks
-//=============================================================================
 
 static void BM_ParseInt_FromChars(benchmark::State& state) {
     std::vector<std::string> numbers;
@@ -281,9 +267,7 @@ static void BM_ParseInt_Stoi(benchmark::State& state) {
 BENCHMARK(BM_ParseInt_FromChars);
 BENCHMARK(BM_ParseInt_Stoi);
 
-//=============================================================================
 // String Comparison Benchmarks
-//=============================================================================
 
 static void BM_Compare_FastCompare(benchmark::State& state) {
     std::string a = generate_random_string(state.range(0));
@@ -315,9 +299,7 @@ static void BM_Compare_StdCompare(benchmark::State& state) {
 BENCHMARK(BM_Compare_FastCompare)->Range(16, 1 << 16);
 BENCHMARK(BM_Compare_StdCompare)->Range(16, 1 << 16);
 
-//=============================================================================
 // Zero-Copy Buffer Benchmarks
-//=============================================================================
 
 static void BM_ZeroCopyBuffer_Append(benchmark::State& state) {
     std::string chunk = generate_random_string(state.range(0));
@@ -350,9 +332,7 @@ static void BM_StdString_Append(benchmark::State& state) {
 BENCHMARK(BM_ZeroCopyBuffer_Append)->Range(16, 4096);
 BENCHMARK(BM_StdString_Append)->Range(16, 4096);
 
-//=============================================================================
 // Find All Benchmarks
-//=============================================================================
 
 static void BM_FindAll(benchmark::State& state) {
     std::string haystack;
@@ -370,9 +350,7 @@ static void BM_FindAll(benchmark::State& state) {
 
 BENCHMARK(BM_FindAll)->Range(10, 10000);
 
-//=============================================================================
 // JSON Path Access Benchmarks
-//=============================================================================
 
 static void BM_JSONPath_Access(benchmark::State& state) {
     std::string json = R"({
@@ -396,9 +374,7 @@ static void BM_JSONPath_Access(benchmark::State& state) {
 
 BENCHMARK(BM_JSONPath_Access);
 
-//=============================================================================
 // Cache Efficiency Test
-//=============================================================================
 
 static void BM_Sequential_Access(benchmark::State& state) {
     std::vector<std::string> strings;

@@ -11,9 +11,7 @@
 
 namespace raii {
 
-//=============================================================================
 // FixedPool - Fixed-size block allocator with RAII semantics
-//=============================================================================
 template<size_t BlockSize, size_t BlockCount>
 class FixedPool {
     static_assert(BlockSize >= sizeof(void*), "BlockSize must be at least pointer-sized");
@@ -117,9 +115,7 @@ private:
     std::atomic<size_t> allocated_count_{0};
 };
 
-//=============================================================================
 // ArenaAllocator - Fast bump allocator with RAII cleanup
-//=============================================================================
 class ArenaAllocator {
 public:
     explicit ArenaAllocator(size_t capacity);
@@ -152,9 +148,7 @@ private:
     size_t offset_;
 };
 
-//=============================================================================
 // ScopedArena - Arena with automatic scope-based cleanup
-//=============================================================================
 class ScopedArena {
 public:
     explicit ScopedArena(ArenaAllocator& arena) noexcept

@@ -6,9 +6,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 use tokio::sync::mpsc;
 
-//=============================================================================
 // Pipeline Metrics
-//=============================================================================
 
 /// Metrics for pipeline operations.
 #[derive(Debug, Default)]
@@ -37,9 +35,7 @@ impl PipelineMetrics {
     }
 }
 
-//=============================================================================
 // Pipeline Stage
-//=============================================================================
 
 /// A pipeline stage that transforms inputs to outputs asynchronously.
 pub struct PipelineStage<I, O, F>
@@ -75,9 +71,7 @@ where
     }
 }
 
-//=============================================================================
 // Simple Pipeline Builder
-//=============================================================================
 
 /// Builder for creating multi-stage pipelines.
 pub struct Pipeline<T> {
@@ -132,9 +126,7 @@ impl<T: Send + 'static> Pipeline<T> {
     }
 }
 
-//=============================================================================
 // Concurrent Request Handler
-//=============================================================================
 
 /// A concurrent request handler that processes requests in parallel.
 pub struct RequestHandler<Req, Res> {
@@ -192,9 +184,7 @@ impl<Req: Send + 'static, Res: Send + 'static> RequestHandler<Req, Res> {
     }
 }
 
-//=============================================================================
 // Fan-out / Fan-in Pattern
-//=============================================================================
 
 /// Fan-out work to multiple workers and fan-in results.
 pub async fn fan_out_fan_in<I, O, F, Fut>(
@@ -263,9 +253,7 @@ where
     results
 }
 
-//=============================================================================
 // Batch Processor
-//=============================================================================
 
 /// Process items in batches for efficiency.
 pub struct BatchProcessor<T> {

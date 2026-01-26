@@ -21,9 +21,7 @@ pub fn allocation_count() -> usize {
     ALLOCATION_COUNT.load(Ordering::Relaxed)
 }
 
-//=============================================================================
 // ScopeGuard - Execute cleanup on drop
-//=============================================================================
 
 /// A guard that executes a closure when dropped.
 /// Rust equivalent of C++ ScopeGuard.
@@ -69,9 +67,7 @@ pub fn scope_guard<F: FnOnce()>(cleanup: F) -> ScopeGuard<F> {
     ScopeGuard::new(cleanup)
 }
 
-//=============================================================================
 // ManagedBuffer - Owned buffer with tracking
-//=============================================================================
 
 /// An owned, aligned buffer that tracks allocation statistics.
 /// Demonstrates Rust ownership with custom allocation.
@@ -165,9 +161,7 @@ impl DerefMut for ManagedBuffer {
     }
 }
 
-//=============================================================================
 // SharedBuffer - Reference-counted buffer
-//=============================================================================
 
 /// A reference-counted buffer, similar to Rc<[u8]> but with custom allocation.
 #[derive(Clone)]
@@ -210,9 +204,7 @@ impl Deref for SharedBuffer {
     }
 }
 
-//=============================================================================
 // UniqueResource - Generalized unique ownership
-//=============================================================================
 
 /// A unique ownership wrapper for any resource type with custom cleanup.
 /// Rust equivalent of C++ unique_ptr with custom deleter.
@@ -281,9 +273,7 @@ impl<T, D: FnOnce(T)> Drop for UniqueResource<T, D> {
     }
 }
 
-//=============================================================================
 // Transaction - Exception-safe (panic-safe) transaction
-//=============================================================================
 
 /// A transaction that either commits or rolls back.
 /// Provides panic-safety guarantees similar to C++ exception safety.
@@ -331,9 +321,7 @@ pub fn transaction<C: FnOnce(), R: FnOnce()>(commit: C, rollback: R) -> Transact
     Transaction::new(commit, rollback)
 }
 
-//=============================================================================
 // ResourceMetrics - Performance tracking
-//=============================================================================
 
 /// Metrics for resource operations.
 #[derive(Debug, Clone, Default)]

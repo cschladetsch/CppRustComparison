@@ -2,9 +2,7 @@
 
 namespace async {
 
-//=============================================================================
 // Executor implementation
-//=============================================================================
 
 Executor::Executor(size_t num_threads) {
     workers_.reserve(num_threads);

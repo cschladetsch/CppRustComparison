@@ -3,9 +3,7 @@
 
 namespace async {
 
-//=============================================================================
 // WorkStealingScheduler implementation
-//=============================================================================
 
 WorkStealingScheduler::WorkStealingScheduler(size_t num_threads) {
     queues_.reserve(num_threads);
@@ -101,9 +99,7 @@ void WorkStealingScheduler::run_until_complete() {
     }
 }
 
-//=============================================================================
 // IoContext implementation
-//=============================================================================
 
 IoContext::IoContext(size_t num_threads) {
     workers_.reserve(num_threads);

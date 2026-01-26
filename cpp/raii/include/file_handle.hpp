@@ -20,9 +20,7 @@
 
 namespace raii {
 
-//=============================================================================
 // FileError - Strongly-typed file operation errors
-//=============================================================================
 enum class FileError {
     NotFound,
     PermissionDenied,
@@ -48,9 +46,7 @@ enum class FileError {
     return "Unknown error";
 }
 
-//=============================================================================
 // FileHandle - RAII wrapper for file descriptors/handles
-//=============================================================================
 class FileHandle {
 public:
 #ifdef _WIN32
@@ -123,9 +119,7 @@ private:
     NativeHandle handle_;
 };
 
-//=============================================================================
 // MappedFile - Memory-mapped file with RAII
-//=============================================================================
 class MappedFile {
 public:
     MappedFile() noexcept = default;
@@ -176,9 +170,7 @@ private:
     FileHandle handle_;
 };
 
-//=============================================================================
 // TempFile - Self-deleting temporary file
-//=============================================================================
 class TempFile {
 public:
     TempFile() = default;

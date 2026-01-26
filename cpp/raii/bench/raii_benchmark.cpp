@@ -11,9 +11,7 @@
 
 using namespace raii;
 
-//=============================================================================
 // Allocation Overhead Benchmarks
-//=============================================================================
 
 // Benchmark raw new/delete
 static void BM_RawAllocation(benchmark::State& state) {
@@ -77,9 +75,7 @@ BENCHMARK(BM_UniquePtr)->RangeMultiplier(4)->Range(64, 1 << 20);
 BENCHMARK(BM_SharedPtr)->RangeMultiplier(4)->Range(64, 1 << 20);
 BENCHMARK(BM_SharedBuffer)->RangeMultiplier(4)->Range(64, 1 << 20);
 
-//=============================================================================
 // Pool Allocator Benchmarks
-//=============================================================================
 
 static void BM_FixedPoolAllocation(benchmark::State& state) {
     FixedPool<64, 1024> pool;
@@ -112,9 +108,7 @@ static void BM_ArenaAllocation(benchmark::State& state) {
 BENCHMARK(BM_FixedPoolAllocation);
 BENCHMARK(BM_ArenaAllocation)->RangeMultiplier(4)->Range(16, 1024);
 
-//=============================================================================
 // Scope Guard / Transaction Benchmarks
-//=============================================================================
 
 static void BM_ScopeGuard(benchmark::State& state) {
     int cleanup_count = 0;
@@ -165,9 +159,7 @@ BENCHMARK(BM_ScopeGuard);
 BENCHMARK(BM_Transaction_Commit);
 BENCHMARK(BM_Transaction_Rollback);
 
-//=============================================================================
 // File Handle Benchmarks
-//=============================================================================
 
 class FileFixture : public benchmark::Fixture {
 public:
@@ -224,9 +216,7 @@ BENCHMARK_REGISTER_F(FileFixture, BM_FileHandle_OpenClose);
 BENCHMARK_REGISTER_F(FileFixture, BM_MappedFile_Map);
 BENCHMARK_REGISTER_F(FileFixture, BM_MappedFile_Access);
 
-//=============================================================================
 // Exception Safety Cost Benchmark
-//=============================================================================
 
 static void BM_ExceptionPath_NoException(benchmark::State& state) {
     const size_t size = static_cast<size_t>(state.range(0));
@@ -262,9 +252,7 @@ static void BM_ExceptionPath_WithTryCatch(benchmark::State& state) {
 BENCHMARK(BM_ExceptionPath_NoException)->RangeMultiplier(4)->Range(64, 4096);
 BENCHMARK(BM_ExceptionPath_WithTryCatch)->RangeMultiplier(4)->Range(64, 4096);
 
-//=============================================================================
 // Multi-Resource Cleanup Timing
-//=============================================================================
 
 static void BM_MultiResourceCleanup(benchmark::State& state) {
     const int resource_count = static_cast<int>(state.range(0));
@@ -285,9 +273,7 @@ static void BM_MultiResourceCleanup(benchmark::State& state) {
 
 BENCHMARK(BM_MultiResourceCleanup)->RangeMultiplier(2)->Range(1, 256);
 
-//=============================================================================
 // Move Semantics Benchmark
-//=============================================================================
 
 static void BM_MoveBuffer(benchmark::State& state) {
     const size_t size = static_cast<size_t>(state.range(0));

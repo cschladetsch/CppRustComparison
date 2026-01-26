@@ -9,9 +9,7 @@
 
 using namespace lockfree;
 
-//=============================================================================
 // SPSC Throughput Benchmarks
-//=============================================================================
 
 template<size_t Capacity>
 static void BM_SPSC_Push(benchmark::State& state) {
@@ -89,9 +87,7 @@ BENCHMARK(BM_SPSC_Pop<16384>);
 BENCHMARK(BM_SPSC_Throughput<1024>)->Iterations(1000000);
 BENCHMARK(BM_SPSC_Throughput<4096>)->Iterations(1000000);
 
-//=============================================================================
 // MPMC Throughput Benchmarks
-//=============================================================================
 
 template<size_t Capacity>
 static void BM_MPMC_Push(benchmark::State& state) {
@@ -132,9 +128,7 @@ BENCHMARK(BM_MPMC_Push<4096>);
 BENCHMARK(BM_MPMC_Pop<1024>);
 BENCHMARK(BM_MPMC_Pop<4096>);
 
-//=============================================================================
 // Multi-threaded Contention Benchmarks
-//=============================================================================
 
 template<size_t Capacity>
 static void BM_MPMC_Contention(benchmark::State& state) {
@@ -170,9 +164,7 @@ BENCHMARK(BM_MPMC_Contention<4096>)
     ->ThreadRange(2, 16)
     ->UseRealTime();
 
-//=============================================================================
 // Latency Distribution Benchmarks
-//=============================================================================
 
 template<size_t Capacity>
 static void BM_SPSC_Latency(benchmark::State& state) {
@@ -219,9 +211,7 @@ static void BM_SPSC_Latency(benchmark::State& state) {
 
 BENCHMARK(BM_SPSC_Latency<4096>)->Iterations(100000);
 
-//=============================================================================
 // BoundedMPMCQueue Benchmarks
-//=============================================================================
 
 template<size_t Capacity>
 static void BM_BoundedMPMC_Push(benchmark::State& state) {
@@ -261,9 +251,7 @@ BENCHMARK(BM_BoundedMPMC_Push<4096>);
 BENCHMARK(BM_BoundedMPMC_Pop<1024>);
 BENCHMARK(BM_BoundedMPMC_Pop<4096>);
 
-//=============================================================================
 // Memory Ordering Comparison
-//=============================================================================
 
 // Compare performance of different memory orderings
 static void BM_AtomicLoad_Relaxed(benchmark::State& state) {
@@ -330,9 +318,7 @@ BENCHMARK(BM_AtomicCAS_Relaxed);
 BENCHMARK(BM_AtomicCAS_AcqRel);
 BENCHMARK(BM_AtomicCAS_SeqCst);
 
-//=============================================================================
 // False Sharing Demonstration
-//=============================================================================
 
 struct PaddedCounter {
     alignas(64) std::atomic<uint64_t> value{0};

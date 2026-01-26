@@ -13,9 +13,7 @@
 
 namespace async {
 
-//=============================================================================
 // WorkStealingScheduler - Multi-threaded work-stealing scheduler
-//=============================================================================
 
 class WorkStealingScheduler {
 public:
@@ -87,9 +85,7 @@ private:
     Metrics metrics_;
 };
 
-//=============================================================================
 // SimpleScheduler - Single-threaded scheduler for benchmarking
-//=============================================================================
 
 class SimpleScheduler {
 public:
@@ -113,9 +109,7 @@ private:
     std::queue<std::coroutine_handle<>> ready_;
 };
 
-//=============================================================================
 // TimerQueue - Scheduling delayed tasks
-//=============================================================================
 
 class TimerQueue {
 public:
@@ -169,9 +163,7 @@ private:
     mutable std::mutex mutex_;
 };
 
-//=============================================================================
 // IoContext - Combines scheduling and I/O
-//=============================================================================
 
 class IoContext {
 public:

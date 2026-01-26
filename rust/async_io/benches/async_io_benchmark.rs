@@ -7,9 +7,7 @@ use std::sync::Arc;
 use tokio::runtime::Runtime;
 use tokio::sync::mpsc;
 
-//=============================================================================
 // Task Creation Overhead
-//=============================================================================
 
 async fn simple_task(x: i32) -> i32 {
     x + 1
@@ -28,9 +26,7 @@ fn task_creation_benchmark(c: &mut Criterion) {
     });
 }
 
-//=============================================================================
 // Coroutine Suspend/Resume
-//=============================================================================
 
 async fn yielding_task(iterations: i32) -> i32 {
     let mut sum = 0;
@@ -63,9 +59,7 @@ fn suspend_resume_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Task Chaining (Nested Async)
-//=============================================================================
 
 fn chained_task(depth: i32) -> std::pin::Pin<Box<dyn std::future::Future<Output = i32> + Send>> {
     Box::pin(async move {
@@ -95,9 +89,7 @@ fn task_chaining_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Executor/Runtime Throughput
-//=============================================================================
 
 fn executor_throughput_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("executor_throughput");
@@ -146,9 +138,7 @@ fn executor_throughput_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Channel Throughput
-//=============================================================================
 
 fn channel_throughput_benchmark(c: &mut Criterion) {
     let rt = Runtime::new().unwrap();
@@ -225,9 +215,7 @@ fn channel_throughput_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Concurrent Request Handling
-//=============================================================================
 
 async fn handle_request(request_id: i32) -> i32 {
     let mut result = request_id;
@@ -272,9 +260,7 @@ fn concurrent_requests_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Memory Per Task
-//=============================================================================
 
 fn task_memory_benchmark(c: &mut Criterion) {
     let rt = Runtime::new().unwrap();
@@ -296,9 +282,7 @@ fn task_memory_benchmark(c: &mut Criterion) {
     });
 }
 
-//=============================================================================
 // Fan-out / Fan-in Pattern
-//=============================================================================
 
 fn fan_out_fan_in_benchmark(c: &mut Criterion) {
     let rt = Runtime::new().unwrap();
@@ -323,9 +307,7 @@ fn fan_out_fan_in_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Task Group
-//=============================================================================
 
 fn task_group_benchmark(c: &mut Criterion) {
     let rt = Runtime::new().unwrap();
@@ -351,9 +333,7 @@ fn task_group_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Scheduler Overhead Comparison
-//=============================================================================
 
 fn scheduler_overhead_benchmark(c: &mut Criterion) {
     let rt = Runtime::new().unwrap();
@@ -416,9 +396,7 @@ fn scheduler_overhead_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Tokio Runtime Comparison
-//=============================================================================
 
 fn runtime_comparison_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("runtime_comparison");

@@ -8,9 +8,7 @@
 
 using namespace async;
 
-//=============================================================================
 // Task Creation Overhead
-//=============================================================================
 
 static Task<int> simple_task(int x) {
     co_return x + 1;
@@ -27,9 +25,7 @@ static void BM_TaskCreation(benchmark::State& state) {
 
 BENCHMARK(BM_TaskCreation);
 
-//=============================================================================
 // Coroutine Suspend/Resume
-//=============================================================================
 
 static Task<int> yielding_task(int iterations) {
     int sum = 0;
@@ -54,9 +50,7 @@ static void BM_CoroutineSuspendResume(benchmark::State& state) {
 
 BENCHMARK(BM_CoroutineSuspendResume)->Range(1, 1024);
 
-//=============================================================================
 // Task Chaining
-//=============================================================================
 
 static Task<int> chained_task(int depth) {
     if (depth <= 0) {
@@ -80,9 +74,7 @@ static void BM_TaskChaining(benchmark::State& state) {
 
 BENCHMARK(BM_TaskChaining)->Range(1, 64);
 
-//=============================================================================
 // Executor Throughput
-//=============================================================================
 
 static void BM_ExecutorThroughput(benchmark::State& state) {
     const int num_threads = static_cast<int>(state.range(0));
@@ -119,9 +111,7 @@ static void BM_ExecutorThroughput(benchmark::State& state) {
 
 BENCHMARK(BM_ExecutorThroughput)->Arg(1)->Arg(2)->Arg(4)->Arg(8);
 
-//=============================================================================
 // Work Stealing Scheduler
-//=============================================================================
 
 static void BM_WorkStealingScheduler(benchmark::State& state) {
     const int num_threads = static_cast<int>(state.range(0));
@@ -149,9 +139,7 @@ static void BM_WorkStealingScheduler(benchmark::State& state) {
 
 BENCHMARK(BM_WorkStealingScheduler)->Arg(1)->Arg(2)->Arg(4)->Arg(8);
 
-//=============================================================================
 // Channel Throughput
-//=============================================================================
 
 static Task<void> producer_task(AsyncChannel<int>& channel, int count) {
     for (int i = 0; i < count; ++i) {
@@ -203,9 +191,7 @@ static void BM_ChannelThroughput(benchmark::State& state) {
 
 BENCHMARK(BM_ChannelThroughput)->Range(100, 10000);
 
-//=============================================================================
 // Memory Per Task
-//=============================================================================
 
 static Task<void> memory_task() {
     co_return;
@@ -232,9 +218,7 @@ static void BM_TaskMemoryOverhead(benchmark::State& state) {
 
 BENCHMARK(BM_TaskMemoryOverhead);
 
-//=============================================================================
 // Concurrent Request Handling Simulation
-//=============================================================================
 
 static Task<int> handle_request(int request_id) {
     // Simulate some async work
@@ -279,9 +263,7 @@ BENCHMARK(BM_ConcurrentRequests)
     ->Args({1000, 4})
     ->Args({1000, 8});
 
-//=============================================================================
 // Simple Scheduler (single-threaded baseline)
-//=============================================================================
 
 static void BM_SimpleScheduler(benchmark::State& state) {
     const int num_tasks = static_cast<int>(state.range(0));
@@ -304,9 +286,7 @@ static void BM_SimpleScheduler(benchmark::State& state) {
 
 BENCHMARK(BM_SimpleScheduler)->Range(100, 10000);
 
-//=============================================================================
 // Scheduler Overhead Comparison
-//=============================================================================
 
 static void BM_SchedulerOverhead_NoScheduler(benchmark::State& state) {
     const int num_tasks = 1000;

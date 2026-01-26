@@ -8,9 +8,7 @@ use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 use tokio::sync::Notify;
 
-//=============================================================================
 // Scheduler Metrics
-//=============================================================================
 
 /// Metrics for the scheduler.
 #[derive(Debug, Default)]
@@ -38,9 +36,7 @@ impl SchedulerMetrics {
     }
 }
 
-//=============================================================================
 // Simple Task Spawner
-//=============================================================================
 
 /// A simple task spawner that tracks metrics.
 pub struct TaskSpawner {
@@ -90,9 +86,7 @@ impl Default for TaskSpawner {
     }
 }
 
-//=============================================================================
 // Rate Limiter
-//=============================================================================
 
 /// A rate limiter for controlling task execution rate.
 pub struct RateLimiter {
@@ -127,9 +121,7 @@ impl RateLimiter {
     }
 }
 
-//=============================================================================
 // Deadline Future
-//=============================================================================
 
 /// A future that must complete before a deadline.
 pub struct Deadline<F> {
@@ -161,9 +153,7 @@ impl<F: Future + Unpin> Future for Deadline<F> {
     }
 }
 
-//=============================================================================
 // Cooperative Yielding
-//=============================================================================
 
 /// A yield point that allows other tasks to run.
 pub struct YieldNow {
@@ -201,9 +191,7 @@ pub fn yield_now() -> YieldNow {
     YieldNow::new()
 }
 
-//=============================================================================
 // Broadcast Notification
-//=============================================================================
 
 /// A broadcast notification that can wake multiple waiters.
 pub struct BroadcastNotify {
@@ -247,9 +235,7 @@ impl Default for BroadcastNotify {
     }
 }
 
-//=============================================================================
 // Task Group
-//=============================================================================
 
 /// A group of tasks that can be awaited together.
 pub struct TaskGroup<T> {
@@ -291,9 +277,7 @@ impl<T: Send + 'static> Default for TaskGroup<T> {
     }
 }
 
-//=============================================================================
 // Timed Future Wrapper
-//=============================================================================
 
 /// Wraps a future to measure its execution time.
 pub struct Timed<F> {

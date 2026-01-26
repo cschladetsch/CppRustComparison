@@ -15,9 +15,7 @@
 
 namespace strproc {
 
-//=============================================================================
 // Zero-Copy String Views
-//=============================================================================
 
 /// Split a string_view into parts without allocation
 class StringSplitter {
@@ -113,9 +111,7 @@ inline StringSplitter split(std::string_view str, char delimiter) {
     return StringSplitter(str, delimiter);
 }
 
-//=============================================================================
 // Small String Optimization (SSO) Aware String
-//=============================================================================
 
 /// A string class that exposes SSO state for benchmarking
 class SSOString {
@@ -155,9 +151,7 @@ private:
     std::string data_;
 };
 
-//=============================================================================
 // Zero-Copy CSV Parser
-//=============================================================================
 
 class CSVParser {
 public:
@@ -252,9 +246,7 @@ private:
     char delimiter_;
 };
 
-//=============================================================================
 // Zero-Copy JSON Path Accessor
-//=============================================================================
 
 class JSONPathAccessor {
 public:
@@ -346,9 +338,7 @@ private:
     std::string_view json_;
 };
 
-//=============================================================================
 // String Interning Pool
-//=============================================================================
 
 class StringInterner {
 public:
@@ -390,9 +380,7 @@ private:
     std::unordered_set<std::string_view, StringViewHash, StringViewEqual> pool_;
 };
 
-//=============================================================================
 // Buffer for Zero-Copy Writes
-//=============================================================================
 
 class ZeroCopyBuffer {
 public:
@@ -433,9 +421,7 @@ private:
     size_t pos_ = 0;
 };
 
-//=============================================================================
 // Parsing Utilities
-//=============================================================================
 
 // Parse integer without allocation
 template<typename T>
@@ -482,9 +468,7 @@ inline std::vector<size_t> find_all(std::string_view haystack, std::string_view 
     return positions;
 }
 
-//=============================================================================
 // Cache-Efficient String Comparison
-//=============================================================================
 
 // Compare strings with early termination for common prefixes
 [[nodiscard]] inline int fast_compare(std::string_view a, std::string_view b) {

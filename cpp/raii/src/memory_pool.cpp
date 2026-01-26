@@ -4,9 +4,7 @@
 
 namespace raii {
 
-//=============================================================================
 // ArenaAllocator implementation
-//=============================================================================
 
 ArenaAllocator::ArenaAllocator(size_t capacity)
     : data_(nullptr), capacity_(capacity), offset_(0)

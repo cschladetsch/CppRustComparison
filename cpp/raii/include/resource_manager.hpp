@@ -14,9 +14,7 @@ namespace raii {
 // Forward declarations
 class ResourceMetrics;
 
-//=============================================================================
 // ScopeGuard - Generic RAII cleanup mechanism
-//=============================================================================
 template<typename Func>
 class ScopeGuard {
 public:
@@ -54,9 +52,7 @@ template<typename Func>
     return ScopeGuard<std::decay_t<Func>>(std::forward<Func>(cleanup));
 }
 
-//=============================================================================
 // UniqueResource - Generalized unique ownership with custom deleter
-//=============================================================================
 template<typename Resource, typename Deleter>
 class UniqueResource {
 public:
@@ -111,9 +107,7 @@ private:
     bool has_resource_;
 };
 
-//=============================================================================
 // ManagedBuffer - RAII memory buffer with tracking
-//=============================================================================
 class ManagedBuffer {
 public:
     explicit ManagedBuffer(size_t size);
@@ -137,9 +131,7 @@ private:
     size_t size_;
 };
 
-//=============================================================================
 // SharedBuffer - Reference-counted buffer
-//=============================================================================
 class SharedBuffer {
 public:
     explicit SharedBuffer(size_t size);
@@ -157,9 +149,7 @@ private:
     std::shared_ptr<Impl> impl_;
 };
 
-//=============================================================================
 // ResourceMetrics - Performance tracking
-//=============================================================================
 struct ResourceMetrics {
     std::chrono::nanoseconds allocation_time{0};
     std::chrono::nanoseconds deallocation_time{0};
@@ -174,9 +164,7 @@ struct ResourceMetrics {
     }
 };
 
-//=============================================================================
 // ExceptionSafeTransaction - RAII transaction with rollback
-//=============================================================================
 template<typename CommitFunc, typename RollbackFunc>
 class ExceptionSafeTransaction {
 public:

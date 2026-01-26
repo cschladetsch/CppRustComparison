@@ -8,9 +8,7 @@ use std::mem::{align_of, size_of, MaybeUninit};
 use std::ptr::NonNull;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-//=============================================================================
 // FixedPool - Fixed-size block allocator
-//=============================================================================
 
 /// A fixed-size block allocator with RAII handles.
 /// Generic over block size and count.
@@ -158,9 +156,7 @@ impl<const BLOCK_SIZE: usize, const BLOCK_COUNT: usize> Drop
     }
 }
 
-//=============================================================================
 // ArenaAllocator - Bump allocator with reset capability
-//=============================================================================
 
 /// A fast bump allocator that resets all allocations at once.
 /// Does NOT call destructors on reset - use only for trivial types or
@@ -280,9 +276,7 @@ impl Drop for ArenaAllocator {
     }
 }
 
-//=============================================================================
 // TypedArena - Arena with proper Drop semantics for a single type
-//=============================================================================
 
 /// An arena allocator that properly drops allocated values.
 /// Unlike ArenaAllocator, this calls destructors on drop.
@@ -374,9 +368,7 @@ impl<T> Drop for TypedArena<T> {
     }
 }
 
-//=============================================================================
 // ScopedArena - Scoped allocation within an arena
-//=============================================================================
 
 /// A scoped view of an arena that resets on drop.
 /// WARNING: Does not call destructors!

@@ -5,9 +5,7 @@
 
 namespace raii {
 
-//=============================================================================
 // FileHandle implementation
-//=============================================================================
 
 std::expected<FileHandle, FileError> FileHandle::open_read(const std::filesystem::path& path) {
 #ifdef _WIN32
@@ -158,9 +156,7 @@ std::expected<size_t, FileError> FileHandle::size() const {
 #endif
 }
 
-//=============================================================================
 // MappedFile implementation
-//=============================================================================
 
 MappedFile& MappedFile::operator=(MappedFile&& other) noexcept {
     if (this != &other) {
@@ -247,9 +243,7 @@ std::expected<MappedFile, FileError> MappedFile::open(const std::filesystem::pat
     return mf;
 }
 
-//=============================================================================
 // TempFile implementation
-//=============================================================================
 
 std::expected<TempFile, FileError> TempFile::create(std::string_view prefix) {
     std::filesystem::path temp_dir = std::filesystem::temp_directory_path();

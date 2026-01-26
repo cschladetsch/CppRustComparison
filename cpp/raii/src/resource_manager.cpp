@@ -4,9 +4,7 @@
 
 namespace raii {
 
-//=============================================================================
 // ManagedBuffer implementation
-//=============================================================================
 
 static std::atomic<size_t> g_total_allocated{0};
 static std::atomic<size_t> g_allocation_count{0};
@@ -63,9 +61,7 @@ ManagedBuffer::~ManagedBuffer() {
     }
 }
 
-//=============================================================================
 // SharedBuffer implementation
-//=============================================================================
 
 SharedBuffer::SharedBuffer(size_t size)
     : impl_(std::make_shared<Impl>())

@@ -7,9 +7,7 @@ use std::borrow::Cow;
 use std::collections::HashSet;
 use std::ops::Deref;
 
-//=============================================================================
 // Zero-Copy Split Iterator
-//=============================================================================
 
 /// An iterator that splits a string by a delimiter without allocation.
 pub struct Split<'a> {
@@ -52,9 +50,7 @@ pub fn split(s: &str, delimiter: char) -> Split<'_> {
     Split::new(s, delimiter)
 }
 
-//=============================================================================
 // Cow-Based String Builder
-//=============================================================================
 
 /// A string that uses Cow to avoid allocation when possible.
 #[derive(Debug, Clone)]
@@ -118,9 +114,7 @@ impl From<String> for CowString<'_> {
     }
 }
 
-//=============================================================================
 // Zero-Copy CSV Parser
-//=============================================================================
 
 /// A row in a CSV file, containing borrowed field slices.
 #[derive(Debug, Clone)]
@@ -182,9 +176,7 @@ pub fn parse_csv(data: &str, delimiter: char) -> CsvParser<'_> {
     CsvParser::new(data, delimiter)
 }
 
-//=============================================================================
 // String Interner
-//=============================================================================
 
 /// A string interner that stores unique strings and returns references.
 #[derive(Default)]
@@ -236,9 +228,7 @@ impl StringInterner {
     }
 }
 
-//=============================================================================
 // Zero-Copy Parsing Utilities
-//=============================================================================
 
 /// Trim whitespace from both ends without allocation.
 pub fn trim(s: &str) -> &str {
@@ -273,9 +263,7 @@ pub fn find_all<'a>(haystack: &'a str, needle: &str) -> Vec<usize> {
     positions
 }
 
-//=============================================================================
 // JSON Path Accessor (Simplified)
-//=============================================================================
 
 /// A simple zero-copy JSON path accessor.
 pub struct JsonPathAccessor<'a> {
@@ -340,9 +328,7 @@ impl<'a> JsonPathAccessor<'a> {
     }
 }
 
-//=============================================================================
 // Zero-Copy Buffer
-//=============================================================================
 
 /// A buffer for building strings with zero-copy views.
 #[derive(Default)]
@@ -390,9 +376,7 @@ impl ZeroCopyBuffer {
     }
 }
 
-//=============================================================================
 // Cache-Efficient String Comparison
-//=============================================================================
 
 /// Compare strings with early termination.
 pub fn fast_compare(a: &str, b: &str) -> std::cmp::Ordering {
@@ -435,9 +419,7 @@ pub fn fast_compare(a: &str, b: &str) -> std::cmp::Ordering {
     a_bytes.len().cmp(&b_bytes.len())
 }
 
-//=============================================================================
 // Tests
-//=============================================================================
 
 #[cfg(test)]
 mod tests {

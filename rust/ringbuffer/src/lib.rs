@@ -7,9 +7,7 @@ use std::cell::UnsafeCell;
 use std::mem::MaybeUninit;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-//=============================================================================
 // SPSC Ring Buffer - Single Producer, Single Consumer
-//=============================================================================
 
 /// A lock-free single-producer, single-consumer ring buffer.
 ///
@@ -124,9 +122,7 @@ impl<T, const CAPACITY: usize> Drop for SpscRingBuffer<T, CAPACITY> {
     }
 }
 
-//=============================================================================
 // MPMC Ring Buffer - Multi Producer, Multi Consumer
-//=============================================================================
 
 /// A lock-free multi-producer, multi-consumer ring buffer.
 ///
@@ -267,17 +263,13 @@ impl<T, const CAPACITY: usize> Drop for MpmcRingBuffer<T, CAPACITY> {
     }
 }
 
-//=============================================================================
 // Cache Line Padding
-//=============================================================================
 
 /// Wrapper to prevent false sharing by padding to cache line size.
 #[repr(align(64))]
 struct CachePadded<T>(T);
 
-//=============================================================================
 // Latency Statistics
-//=============================================================================
 
 /// Statistics for latency measurements.
 #[derive(Debug, Clone, Default)]
@@ -314,9 +306,7 @@ impl LatencyStats {
     }
 }
 
-//=============================================================================
 // Tests
-//=============================================================================
 
 #[cfg(test)]
 mod tests {

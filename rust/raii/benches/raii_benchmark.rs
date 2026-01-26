@@ -9,9 +9,7 @@ use std::fs::File;
 use std::io::Write;
 use std::sync::Arc;
 
-//=============================================================================
 // Allocation Overhead Benchmarks
-//=============================================================================
 
 fn allocation_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("allocation");
@@ -71,9 +69,7 @@ fn allocation_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Pool Allocator Benchmarks
-//=============================================================================
 
 fn pool_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("pool");
@@ -104,9 +100,7 @@ fn pool_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Scope Guard Benchmarks
-//=============================================================================
 
 fn scope_guard_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("scope_guard");
@@ -136,9 +130,7 @@ fn scope_guard_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Transaction Benchmarks
-//=============================================================================
 
 fn transaction_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("transaction");
@@ -182,9 +174,7 @@ fn transaction_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // File Handle Benchmarks
-//=============================================================================
 
 fn file_benchmarks(c: &mut Criterion) {
     // Create a test file
@@ -232,9 +222,7 @@ fn file_benchmarks(c: &mut Criterion) {
     std::fs::remove_file(&test_path).ok();
 }
 
-//=============================================================================
 // Panic Safety Cost Benchmarks
-//=============================================================================
 
 fn panic_safety_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("panic_safety");
@@ -279,9 +267,7 @@ fn panic_safety_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Multi-Resource Cleanup Benchmarks
-//=============================================================================
 
 fn multi_resource_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("multi_resource");
@@ -304,9 +290,7 @@ fn multi_resource_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Move Semantics Benchmarks
-//=============================================================================
 
 fn move_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("move_semantics");
@@ -339,9 +323,7 @@ fn move_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // TempFile Benchmarks
-//=============================================================================
 
 fn tempfile_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("tempfile");

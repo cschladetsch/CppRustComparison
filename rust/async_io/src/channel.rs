@@ -6,9 +6,7 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use tokio::sync::Notify;
 
-//=============================================================================
 // Bounded Channel (similar to C++ AsyncChannel)
-//=============================================================================
 
 /// A bounded async channel with backpressure.
 pub struct BoundedChannel<T> {
@@ -189,9 +187,7 @@ impl<T> Receiver<T> {
     }
 }
 
-//=============================================================================
 // Error Types
-//=============================================================================
 
 /// Error returned when sending fails because the channel is closed.
 #[derive(Debug)]
@@ -211,9 +207,7 @@ pub enum TryRecvError {
     Closed,
 }
 
-//=============================================================================
 // Oneshot Channel
-//=============================================================================
 
 /// A oneshot channel for sending a single value.
 pub struct OneshotChannel<T> {
@@ -303,9 +297,7 @@ impl<T> OneshotReceiver<T> {
     }
 }
 
-//=============================================================================
 // Tests
-//=============================================================================
 
 #[cfg(test)]
 mod tests {

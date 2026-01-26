@@ -13,10 +13,8 @@
 
 namespace lockfree {
 
-//=============================================================================
 // SPSC Ring Buffer - Single Producer, Single Consumer
 // Uses acquire-release semantics for synchronization
-//=============================================================================
 
 template<typename T, size_t Capacity>
 class SPSCRingBuffer {
@@ -93,10 +91,8 @@ private:
     alignas(CacheLineSize) std::array<T, Capacity> buffer_;
 };
 
-//=============================================================================
 // MPMC Ring Buffer - Multi Producer, Multi Consumer
 // Uses CAS operations with proper memory ordering
-//=============================================================================
 
 template<typename T, size_t Capacity>
 class MPMCRingBuffer {
@@ -213,9 +209,7 @@ private:
     alignas(CacheLineSize) mutable std::array<Cell, Capacity> cells_;
 };
 
-//=============================================================================
 // Bounded MPMC Queue - Alternative implementation using different algorithm
-//=============================================================================
 
 template<typename T, size_t Capacity>
 class BoundedMPMCQueue {
@@ -295,9 +289,7 @@ private:
     std::array<Slot, Capacity> slots_;
 };
 
-//=============================================================================
 // Latency Statistics
-//=============================================================================
 
 struct LatencyStats {
     double p50_ns;

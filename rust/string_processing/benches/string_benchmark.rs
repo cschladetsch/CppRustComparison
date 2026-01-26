@@ -28,9 +28,7 @@ fn generate_random_string(len: usize) -> String {
         .collect()
 }
 
-//=============================================================================
 // String Clone vs Reference Benchmarks
-//=============================================================================
 
 fn string_clone_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("string_clone_vs_ref");
@@ -58,9 +56,7 @@ fn string_clone_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Cow (Copy-on-Write) Benchmarks
-//=============================================================================
 
 fn cow_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("cow");
@@ -92,9 +88,7 @@ fn cow_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Split Benchmarks
-//=============================================================================
 
 fn split_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("split");
@@ -141,9 +135,7 @@ fn split_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // CSV Parsing Benchmarks
-//=============================================================================
 
 fn csv_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("csv_parse");
@@ -187,9 +179,7 @@ fn csv_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // String Interning Benchmarks
-//=============================================================================
 
 fn intern_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("string_intern");
@@ -213,9 +203,7 @@ fn intern_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Trim Benchmarks
-//=============================================================================
 
 fn trim_benchmark(c: &mut Criterion) {
     let strings: Vec<String> = (0..1000)
@@ -232,9 +220,7 @@ fn trim_benchmark(c: &mut Criterion) {
     });
 }
 
-//=============================================================================
 // Integer Parsing Benchmarks
-//=============================================================================
 
 fn parse_int_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("parse_int");
@@ -262,9 +248,7 @@ fn parse_int_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // String Comparison Benchmarks
-//=============================================================================
 
 fn compare_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("string_compare");
@@ -298,9 +282,7 @@ fn compare_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Zero-Copy Buffer Benchmarks
-//=============================================================================
 
 fn buffer_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("buffer_append");
@@ -342,9 +324,7 @@ fn buffer_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Find All Benchmarks
-//=============================================================================
 
 fn find_all_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("find_all");
@@ -371,9 +351,7 @@ fn find_all_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // JSON Path Access Benchmarks
-//=============================================================================
 
 fn json_path_benchmark(c: &mut Criterion) {
     let json = r#"{
@@ -396,9 +374,7 @@ fn json_path_benchmark(c: &mut Criterion) {
     });
 }
 
-//=============================================================================
 // Cache Efficiency Benchmarks
-//=============================================================================
 
 fn cache_efficiency_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("cache_efficiency");
@@ -436,9 +412,7 @@ fn cache_efficiency_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // CowString Benchmarks
-//=============================================================================
 
 fn cow_string_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("cow_string");

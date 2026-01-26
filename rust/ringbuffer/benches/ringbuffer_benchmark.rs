@@ -10,9 +10,7 @@ use std::sync::Arc;
 use std::thread;
 use std::time::Instant;
 
-//=============================================================================
 // SPSC Throughput Benchmarks
-//=============================================================================
 
 fn spsc_push_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("spsc_push");
@@ -131,9 +129,7 @@ fn spsc_throughput_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // MPMC Throughput Benchmarks
-//=============================================================================
 
 fn mpmc_push_benchmarks(c: &mut Criterion) {
     let mut group = c.benchmark_group("mpmc_push");
@@ -204,9 +200,7 @@ fn mpmc_pop_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Multi-threaded Contention Benchmarks
-//=============================================================================
 
 fn mpmc_contention_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("mpmc_contention");
@@ -297,9 +291,7 @@ fn mpmc_contention_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Latency Distribution Benchmarks
-//=============================================================================
 
 fn spsc_latency_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("spsc_latency");
@@ -347,9 +339,7 @@ fn spsc_latency_benchmark(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // Memory Ordering Comparison
-//=============================================================================
 
 fn atomic_ordering_benchmarks(c: &mut Criterion) {
     use std::sync::atomic::AtomicU64;
@@ -428,9 +418,7 @@ fn atomic_ordering_benchmarks(c: &mut Criterion) {
     group.finish();
 }
 
-//=============================================================================
 // False Sharing Demonstration
-//=============================================================================
 
 fn false_sharing_benchmark(c: &mut Criterion) {
     use std::sync::atomic::AtomicU64;

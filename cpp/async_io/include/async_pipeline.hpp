@@ -16,9 +16,7 @@
 
 namespace async {
 
-//=============================================================================
 // Task - Basic coroutine return type
-//=============================================================================
 
 template<typename T = void>
 class Task;
@@ -175,9 +173,7 @@ inline Task<void> TaskPromise<void>::get_return_object() {
     return Task<void>{std::coroutine_handle<TaskPromise<void>>::from_promise(*this)};
 }
 
-//=============================================================================
 // Executor - Simple thread pool executor
-//=============================================================================
 
 class Executor {
 public:
@@ -236,9 +232,7 @@ private:
     Metrics metrics_;
 };
 
-//=============================================================================
 // Awaitable utilities
-//=============================================================================
 
 // Sleep awaitable
 class SleepAwaitable {
@@ -281,9 +275,7 @@ inline YieldAwaitable yield() {
     return YieldAwaitable{};
 }
 
-//=============================================================================
 // AsyncChannel - Async MPMC channel
-//=============================================================================
 
 template<typename T>
 class AsyncChannel {
@@ -405,9 +397,7 @@ private:
     std::atomic<bool> closed_;
 };
 
-//=============================================================================
 // Pipeline stage
-//=============================================================================
 
 template<typename Input, typename Output>
 class PipelineStage {
@@ -444,9 +434,7 @@ private:
     TransformFn transform_;
 };
 
-//=============================================================================
 // Metrics and timing
-//=============================================================================
 
 struct PipelineMetrics {
     std::atomic<uint64_t> items_processed{0};

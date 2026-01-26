@@ -5,9 +5,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 
-//=============================================================================
 // FileError - Strongly typed errors
-//=============================================================================
 
 /// File operation errors.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -52,9 +50,7 @@ impl From<io::Error> for FileError {
     }
 }
 
-//=============================================================================
 // FileHandle - RAII wrapper for files
-//=============================================================================
 
 /// RAII wrapper around std::fs::File.
 /// Demonstrates that Rust's File already has RAII semantics via Drop.
@@ -140,9 +136,7 @@ impl Default for FileHandle {
 // Note: File already implements Drop, so FileHandle automatically
 // cleans up via its Option<File> field.
 
-//=============================================================================
 // MappedFile - Memory-mapped file with RAII
-//=============================================================================
 
 /// A memory-mapped file with RAII semantics.
 /// The mapping is automatically unmapped when dropped.
@@ -192,9 +186,7 @@ impl MappedFile {
 
 // Mmap implements Drop, so cleanup is automatic
 
-//=============================================================================
 // TempFile - Self-deleting temporary file
-//=============================================================================
 
 /// A temporary file that is automatically deleted when dropped.
 pub struct TempFile {
@@ -252,9 +244,7 @@ impl Drop for TempFile {
     }
 }
 
-//=============================================================================
 // FileGuard - Ensure file cleanup even on panic
-//=============================================================================
 
 /// A guard that ensures file cleanup happens even if a panic occurs.
 pub struct FileGuard<F: FnOnce()> {
