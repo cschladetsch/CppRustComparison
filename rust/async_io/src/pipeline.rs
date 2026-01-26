@@ -82,21 +82,13 @@ where
 /// Builder for creating multi-stage pipelines.
 pub struct Pipeline<T> {
     receiver: mpsc::Receiver<T>,
-    sender: mpsc::Sender<T>,
 }
 
 impl<T: Send + 'static> Pipeline<T> {
     /// Create a new pipeline with the given channel capacity.
     pub fn new(capacity: usize) -> (mpsc::Sender<T>, Self) {
         let (sender, receiver) = mpsc::channel(capacity);
-        let (out_sender, _out_receiver) = mpsc::channel(capacity);
-        (
-            sender,
-            Self {
-                receiver,
-                sender: out_sender,
-            },
-        )
+        (sender, Self { receiver })
     }
 
     /// Add a transformation stage to the pipeline.
@@ -125,10 +117,7 @@ impl<T: Send + 'static> Pipeline<T> {
         });
 
         (
-            Pipeline {
-                receiver,
-                sender: self.sender,
-            },
+            Pipeline { receiver },
             handle,
         )
     }

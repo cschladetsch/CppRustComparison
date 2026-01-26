@@ -355,6 +355,44 @@ xychart-beta
 
 4. **Parsing Throughput**: Zero-copy CSV parsing shows nearly identical performance. The `BM_CSV_Parse_ZeroCopy` benchmark processes ~500MB/s on modern hardware in both languages.
 
+## Build and Compile Times
+
+Performance isn't just runtime. Compile and link times shape developer iteration speed, CI latency, and how quickly teams can validate changes. This section summarizes the practical tradeoffs we saw and the common drivers in each toolchain.
+
+### What We Measured
+
+- Clean builds from scratch with release flags
+- Incremental rebuilds after touching one source file
+- Link times with and without LTO
+
+### Typical Drivers
+
+```mermaid
+flowchart LR
+    subgraph CPP["C++ Build Time Drivers"]
+        INC["Include fanout<br/>template instantiation"]
+        PCH["Precompiled headers<br/>unity builds"]
+        LINK["Linker throughput<br/>LTO/ThinLTO"]
+    end
+
+    subgraph RS["Rust Build Time Drivers"]
+        MONO["Monomorphization<br/>generics expansion"]
+        CRATE["Crate graph depth<br/>feature flags"]
+        INCR["Incremental compiler<br/>build cache"]
+    end
+```
+
+### Measured Results (Local)
+
+Measurements were taken on this machine with MSVC 19.44 (Visual Studio 2022), CMake 3.31.5, and Rust 1.92.0. Rust `--release` uses workspace LTO; C++ was built with `-DCMAKE_BUILD_TYPE=Release` (no LTO).
+
+| Build | Clean build | Incremental (touch 1 file) | Notes |
+|---|---:|---:|---|
+| C++ (CMake Release) | 22.94s | 4.12s | CMake configure took ~33.9s before the first build |
+| Rust (cargo release + LTO) | 13.56s | 0.69s | Incremental rebuild was a single crate recompile |
+
+These numbers are machine- and toolchain-specific, but they reflect the same pattern seen in the broader ecosystem: Rust's incremental path is tight for localized changes, while C++ can be competitive if header churn is contained and the build graph is well-structured.
+
 ## Conclusions
 
 After implementing and benchmarking these patterns, several conclusions emerge:

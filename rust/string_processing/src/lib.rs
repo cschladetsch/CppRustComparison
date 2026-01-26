@@ -201,11 +201,20 @@ impl StringInterner {
 
     /// Intern a string, returning a reference to the interned copy.
     pub fn intern(&mut self, s: &str) -> &str {
-        // Check if already interned
-        for (idx, stored) in self.storage.iter().enumerate() {
-            if stored == s && self.lookup.contains(&idx) {
-                return stored;
-            }
+        // Check if already interned.
+        if let Some(idx) = self
+            .storage
+            .iter()
+            .enumerate()
+            .find_map(|(idx, stored)| {
+                if stored == s && self.lookup.contains(&idx) {
+                    Some(idx)
+                } else {
+                    None
+                }
+            })
+        {
+            return &self.storage[idx];
         }
 
         // Add new string

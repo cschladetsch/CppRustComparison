@@ -15,7 +15,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 /// A fixed-size block allocator with RAII handles.
 /// Generic over block size and count.
 pub struct FixedPool<const BLOCK_SIZE: usize, const BLOCK_COUNT: usize> {
-    storage: UnsafeCell<[MaybeUninit<u8>; BLOCK_SIZE * BLOCK_COUNT]>,
+    storage: UnsafeCell<Box<[MaybeUninit<u8>]>>,
     free_list: Mutex<*mut u8>,
     allocated_count: AtomicUsize,
 }
@@ -37,13 +37,15 @@ impl<const BLOCK_SIZE: usize, const BLOCK_COUNT: usize> FixedPool<BLOCK_SIZE, BL
     /// Create a new fixed pool.
     pub fn new() -> Self {
         let pool = Self {
-            storage: UnsafeCell::new([MaybeUninit::uninit(); BLOCK_SIZE * BLOCK_COUNT]),
+            storage: UnsafeCell::new(
+                vec![MaybeUninit::uninit(); BLOCK_SIZE * BLOCK_COUNT].into_boxed_slice(),
+            ),
             free_list: Mutex::new(std::ptr::null_mut()),
             allocated_count: AtomicUsize::new(0),
         };
 
         // Initialize free list
-        let storage_ptr = pool.storage.get() as *mut u8;
+        let storage_ptr = unsafe { (*pool.storage.get()).as_mut_ptr() as *mut u8 };
         let mut free_list = pool.free_list.lock();
 
         for i in 0..BLOCK_COUNT - 1 {
@@ -62,6 +64,7 @@ impl<const BLOCK_SIZE: usize, const BLOCK_COUNT: usize> FixedPool<BLOCK_SIZE, BL
 
         *free_list = storage_ptr;
 
+        drop(free_list);
         pool
     }
 
