@@ -11,24 +11,24 @@ This article presents a systematic comparison across four fundamental systems pr
 ```mermaid
 flowchart TB
     subgraph Patterns["Benchmark Patterns"]
-        RAII["🔒 RAII\nResource Management"]
-        RB["⚡ Lock-Free\nRing Buffers"]
-        ASYNC["🔄 Async I/O\nPipelines"]
-        STR["📝 Zero-Copy\nString Processing"]
+        RAII["🔒 RAII<br/>Resource Management"]
+        RB["⚡ Lock-Free<br/>Ring Buffers"]
+        ASYNC["🔄 Async I/O<br/>Pipelines"]
+        STR["📝 Zero-Copy<br/>String Processing"]
     end
 
     subgraph CPP["C++ Implementation"]
-        CPP_RAII["unique_ptr\nshared_ptr\nScopeGuard"]
-        CPP_RB["std::atomic\nacquire-release"]
-        CPP_ASYNC["C++20 coroutines\nco_await"]
-        CPP_STR["string_view\nSSO"]
+        CPP_RAII["unique_ptr<br/>shared_ptr<br/>ScopeGuard"]
+        CPP_RB["std::atomic<br/>acquire-release"]
+        CPP_ASYNC["C++20 coroutines<br/>co_await"]
+        CPP_STR["string_view<br/>SSO"]
     end
 
     subgraph Rust["Rust Implementation"]
-        RS_RAII["Drop trait\nArc\nOwnership"]
-        RS_RB["std::sync::atomic\ncrossbeam"]
-        RS_ASYNC["tokio\nasync/await"]
-        RS_STR["&str slices\nCow"]
+        RS_RAII["Drop trait<br/>Arc<br/>Ownership"]
+        RS_RB["std::sync::atomic<br/>crossbeam"]
+        RS_ASYNC["tokio<br/>async/await"]
+        RS_STR["&str slices<br/>Cow"]
     end
 
     RAII --> CPP_RAII & RS_RAII
@@ -49,13 +49,13 @@ The benchmarks use Google Benchmark for C++ and Criterion for Rust, both providi
 ```mermaid
 flowchart LR
     subgraph Build["Build Phase"]
-        CMAKE["CMake\n-O3 -march=native"]
-        CARGO["Cargo\n--release + LTO"]
+        CMAKE["CMake<br/>-O3 -march=native"]
+        CARGO["Cargo<br/>--release + LTO"]
     end
 
     subgraph Run["Execution Phase"]
-        GBENCH["Google Benchmark\nWarm-up → Measure → Stats"]
-        CRITERION["Criterion.rs\nWarm-up → Measure → Stats"]
+        GBENCH["Google Benchmark<br/>Warm-up → Measure → Stats"]
+        CRITERION["Criterion.rs<br/>Warm-up → Measure → Stats"]
     end
 
     subgraph Output["Results"]
@@ -121,20 +121,20 @@ Both languages should show nearly identical allocation performance—they ultima
 graph LR
     subgraph RefCount["Reference Counting Comparison"]
         direction TB
-        CPP_RC["C++ shared_ptr\n2 atomics:\nstrong + weak"]
-        RS_RC["Rust Arc\n1 atomic:\nstrong only"]
+        CPP_RC["C++ shared_ptr<br/>2 atomics:<br/>strong + weak"]
+        RS_RC["Rust Arc<br/>1 atomic:<br/>strong only"]
     end
 
     subgraph Move["Move Semantics"]
         direction TB
-        CPP_MV["C++ Move\nSource valid\nDestructor runs"]
-        RS_MV["Rust Move\nBitwise copy\nNo destructor"]
+        CPP_MV["C++ Move<br/>Source valid<br/>Destructor runs"]
+        RS_MV["Rust Move<br/>Bitwise copy<br/>No destructor"]
     end
 
     subgraph Error["Error Handling"]
         direction TB
-        CPP_ERR["C++ try/catch\nStack unwind tables\n2-5% overhead"]
-        RS_ERR["Rust Result\nZero-cost path\nNo overhead"]
+        CPP_ERR["C++ try/catch<br/>Stack unwind tables<br/>2-5% overhead"]
+        RS_ERR["Rust Result<br/>Zero-cost path<br/>No overhead"]
     end
 
     CPP_RC -.->|"Slight edge"| RS_RC
@@ -166,23 +166,23 @@ Lock-free data structures are the proving ground for low-level performance. We b
 graph TB
     subgraph SPSC["SPSC Ring Buffer"]
         direction LR
-        P1["Producer"] -->|"push()"| H["Head\n(atomic)"]
-        H --> BUF1[("Circular\nBuffer")]
-        BUF1 --> T["Tail\n(atomic)"]
+        P1["Producer"] -->|"push()"| H["Head<br/>(atomic)"]
+        H --> BUF1[("Circular<br/>Buffer")]
+        BUF1 --> T["Tail<br/>(atomic)"]
         T -->|"pop()"| C1["Consumer"]
     end
 
     subgraph MPMC["MPMC Ring Buffer"]
         direction LR
-        P2["Producer 1"] --> SEQ["Sequence\nNumbers"]
+        P2["Producer 1"] --> SEQ["Sequence<br/>Numbers"]
         P3["Producer 2"] --> SEQ
-        SEQ --> BUF2[("Circular\nBuffer\n+ CAS")]
+        SEQ --> BUF2[("Circular<br/>Buffer<br/>+ CAS")]
         BUF2 --> C2["Consumer 1"]
         BUF2 --> C3["Consumer 2"]
     end
 
     subgraph Cache["Cache Line Optimization"]
-        PAD["alignas(64)\n#[repr(align(64))]\n\nPrevents false sharing"]
+        PAD["alignas(64)<br/>#[repr(align(64))]<br/><br/>Prevents false sharing"]
     end
 ```
 
@@ -197,15 +197,15 @@ This is where the languages should be closest—both compile to the same CPU ins
 ```mermaid
 graph TD
     subgraph Ordering["Memory Ordering Overhead"]
-        REL["Relaxed\n~1 cycle"]
-        ACQ["Acquire-Release\n~1-2 cycles"]
-        SEQ["SeqCst\n~10-100 cycles"]
+        REL["Relaxed<br/>~1 cycle"]
+        ACQ["Acquire-Release<br/>~1-2 cycles"]
+        SEQ["SeqCst<br/>~10-100 cycles"]
         REL --> ACQ --> SEQ
     end
 
     subgraph FalseSharing["False Sharing Impact"]
-        UNPAD["Unpadded Atomics\nCache line bouncing\n3-10x slower"]
-        PADDED["64-byte Aligned\nNo contention\nFull speed"]
+        UNPAD["Unpadded Atomics<br/>Cache line bouncing<br/>3-10x slower"]
+        PADDED["64-byte Aligned<br/>No contention<br/>Full speed"]
     end
 ```
 
@@ -233,9 +233,9 @@ Async programming has diverged significantly between the languages:
 flowchart TB
     subgraph CPP_Async["C++ Async Model"]
         direction TB
-        CORO["Coroutine Frame\n(compiler-generated)"]
-        PROMISE["Promise Type\nco_await/co_return"]
-        EXEC["Custom Executor\nThread Pool"]
+        CORO["Coroutine Frame<br/>(compiler-generated)"]
+        PROMISE["Promise Type<br/>co_await/co_return"]
+        EXEC["Custom Executor<br/>Thread Pool"]
 
         CORO --> PROMISE
         PROMISE --> EXEC
@@ -243,16 +243,16 @@ flowchart TB
 
     subgraph Rust_Async["Rust Async Model"]
         direction TB
-        FUTURE["Future Trait\n(state machine)"]
-        POLL["Poll::Ready/Pending\n.await desugaring"]
-        TOKIO["Tokio Runtime\nWork-stealing scheduler"]
+        FUTURE["Future Trait<br/>(state machine)"]
+        POLL["Poll::Ready/Pending<br/>.await desugaring"]
+        TOKIO["Tokio Runtime<br/>Work-stealing scheduler"]
 
         FUTURE --> POLL
         POLL --> TOKIO
     end
 
-    CPP_Async -.->|"Lower overhead\nper suspend"| Compare["Comparison"]
-    Rust_Async -.->|"Better runtime\nscalability"| Compare
+    CPP_Async -.->|"Lower overhead<br/>per suspend"| Compare["Comparison"]
+    Rust_Async -.->|"Better runtime<br/>scalability"| Compare
 ```
 
 **C++ (`cpp/async_io/`)**: Uses C++20 coroutines with a custom `Task<T>` type and promise. Implements `Executor` (thread pool), `WorkStealingScheduler`, and `IoContext` for timer management. This represents the "build it yourself" approach common in C++ async code.
@@ -267,10 +267,10 @@ This pattern shows the largest divergence:
 graph LR
     subgraph Metrics["Performance Characteristics"]
         direction TB
-        TC["Task Creation\nC++ ≈ Rust\n±20%"]
-        SR["Suspend/Resume\nC++ 10-30% faster"]
-        RT["Runtime Throughput\nTokio 20-40% faster"]
-        MEM["Memory/Task\nC++ 1.5-2x smaller"]
+        TC["Task Creation<br/>C++ ≈ Rust<br/>±20%"]
+        SR["Suspend/Resume<br/>C++ 10-30% faster"]
+        RT["Runtime Throughput<br/>Tokio 20-40% faster"]
+        MEM["Memory/Task<br/>C++ 1.5-2x smaller"]
     end
 
     TC --> Winner1["Tie"]
@@ -310,20 +310,20 @@ graph TB
     subgraph StringTypes["String Type Comparison"]
         direction LR
         subgraph CPP_STR["C++"]
-            STD_STR["std::string\nOwned, SSO"]
-            STR_VIEW["string_view\nBorrowed, no alloc"]
+            STD_STR["std::string<br/>Owned, SSO"]
+            STR_VIEW["string_view<br/>Borrowed, no alloc"]
         end
 
         subgraph RS_STR["Rust"]
-            STRING["String\nOwned, no SSO"]
-            STR_SLICE["&str\nBorrowed, no alloc"]
-            COW["Cow<str>\nCopy-on-write"]
+            STRING["String<br/>Owned, no SSO"]
+            STR_SLICE["&str<br/>Borrowed, no alloc"]
+            COW["Cow<str><br/>Copy-on-write"]
         end
     end
 
     subgraph SSO["Small String Optimization"]
-        SSO_ON["C++ SSO Active\n≤22 chars inline\nNo heap allocation"]
-        SSO_OFF["Rust: Always heap\nfor owned strings"]
+        SSO_ON["C++ SSO Active<br/>≤22 chars inline<br/>No heap allocation"]
+        SSO_OFF["Rust: Always heap<br/>for owned strings"]
     end
 
     STD_STR --> SSO_ON
