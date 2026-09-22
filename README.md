@@ -1,5 +1,8 @@
 # C++ vs Rust Performance Comparison Suite
 
+📖 [Docs & diagrams](https://cschladetsch.github.io/CppRustComparison/)
+
+
 A rigorous, measurement-based comparison of fundamental systems programming patterns in C++20 and Rust (stable).
 
 See full [article](https://github.com/cschladetsch/CppRustComparison/blob/master/Article.md). 

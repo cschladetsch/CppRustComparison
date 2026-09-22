@@ -1,0 +1,4 @@
+title: C++ vs Rust
+description: A rigorous, measurement-based comparison of fundamental systems programming patterns in C++20 and Rust (stable): RAII vs Drop-based resource management, lock-free ring buffers, and more.
+theme: null
+markdown: kramdown
