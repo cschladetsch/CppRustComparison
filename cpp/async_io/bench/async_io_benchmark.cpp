@@ -272,9 +272,12 @@ static void BM_SimpleScheduler(benchmark::State& state) {
         SimpleScheduler scheduler;
         int completed = 0;
 
+        // Keep the tasks alive until run(): a Task destroys its frame when it goes out of scope
+        std::vector<decltype(simple_task(0))> tasks;
+        tasks.reserve(num_tasks);
         for (int i = 0; i < num_tasks; ++i) {
-            auto task = simple_task(i);
-            scheduler.schedule(task.handle());
+            tasks.push_back(simple_task(i));
+            scheduler.schedule(tasks.back().handle());
         }
 
         scheduler.run();

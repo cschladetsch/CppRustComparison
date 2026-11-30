@@ -298,7 +298,7 @@ fn move_benchmarks(c: &mut Criterion) {
     for size in [64, 256, 1024, 4096, 16384, 65536, 262144, 1048576] {
         // Move buffer
         group.bench_with_input(BenchmarkId::new("move_buffer", size), &size, |b, &size| {
-            let mut source = ManagedBuffer::new(*size);
+            let mut source = ManagedBuffer::new(size);
             b.iter(|| {
                 let dest = std::mem::replace(&mut source, ManagedBuffer::new(0));
                 source = dest;
@@ -311,7 +311,7 @@ fn move_benchmarks(c: &mut Criterion) {
             BenchmarkId::new("clone_shared", size),
             &size,
             |b, &size| {
-                let source = SharedBuffer::new(*size);
+                let source = SharedBuffer::new(size);
                 b.iter(|| {
                     let copy = source.clone();
                     black_box(copy.as_ptr());
