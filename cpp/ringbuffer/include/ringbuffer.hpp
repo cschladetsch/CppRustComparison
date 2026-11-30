@@ -263,7 +263,7 @@ public:
                         std::memory_order_relaxed,
                         std::memory_order_relaxed)) {
                     T item = std::move(slot.data);
-                    slot.turn.store(tail + Capacity + 1, std::memory_order_release);
+                    slot.turn.store(tail + Capacity, std::memory_order_release);
                     return item;
                 }
             } else if (turn < tail + 1) {

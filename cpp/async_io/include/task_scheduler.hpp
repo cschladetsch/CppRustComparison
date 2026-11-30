@@ -43,7 +43,7 @@ private:
     // Per-thread work queue
     struct WorkQueue {
         std::queue<std::function<void()>> tasks;
-        std::mutex mutex;
+        mutable std::mutex mutex;
 
         void push(std::function<void()> work) {
             std::lock_guard lock(mutex);

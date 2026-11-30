@@ -459,9 +459,10 @@ mod tests {
     fn test_string_interner() {
         let mut interner = StringInterner::new();
 
-        let s1 = interner.intern("hello");
-        let s2 = interner.intern("world");
-        let s3 = interner.intern("hello");
+        // intern() borrows the interner mutably, so copy each result out
+        let s1 = interner.intern("hello").to_owned();
+        let s2 = interner.intern("world").to_owned();
+        let s3 = interner.intern("hello").to_owned();
 
         assert_eq!(s1, "hello");
         assert_eq!(s2, "world");

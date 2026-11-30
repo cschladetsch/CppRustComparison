@@ -30,7 +30,7 @@ public:
 
         Iterator(std::string_view str, char delimiter, size_t pos)
             : str_(str), delimiter_(delimiter), pos_(pos) {
-            if (pos_ < str_.size()) {
+            if (pos_ != std::string_view::npos) {
                 find_next();
             }
         }
@@ -39,9 +39,10 @@ public:
         const std::string_view* operator->() const { return &current_; }
 
         Iterator& operator++() {
-            pos_ = end_pos_;
-            if (pos_ < str_.size()) {
-                ++pos_; // Skip delimiter
+            if (end_pos_ >= str_.size()) {
+                pos_ = std::string_view::npos; // Past the last part
+            } else {
+                pos_ = end_pos_ + 1; // Skip delimiter
                 find_next();
             }
             return *this;
@@ -54,7 +55,7 @@ public:
         }
 
         bool operator==(const Iterator& other) const {
-            return pos_ == other.pos_ && &str_ == &other.str_;
+            return pos_ == other.pos_;
         }
 
         bool operator!=(const Iterator& other) const {
@@ -80,8 +81,10 @@ public:
     StringSplitter(std::string_view str, char delimiter)
         : str_(str), delimiter_(delimiter) {}
 
-    Iterator begin() const { return Iterator(str_, delimiter_, 0); }
-    Iterator end() const { return Iterator(str_, delimiter_, str_.size()); }
+    Iterator begin() const {
+        return Iterator(str_, delimiter_, str_.empty() ? std::string_view::npos : 0);
+    }
+    Iterator end() const { return Iterator(str_, delimiter_, std::string_view::npos); }
 
     // Collect into vector (allocates)
     std::vector<std::string_view> collect() const {
