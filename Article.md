@@ -2,6 +2,8 @@
 
 *An empirical investigation into where each language wins, where they tie, and where the tradeoffs actually matter.*
 
+> **Note:** the "Expected Results" sections below were written before the suite was run. Measured numbers are in the [README](README.md#results); several differ from these expectations.
+
 ## Introduction
 
 The debate between C++ and Rust often devolves into ideology. Rust advocates tout memory safety; C++ veterans point to decades of battle-tested code and mature tooling. But for engineers making real decisions about production systems, what matters is measurable performance and practical tradeoffs.

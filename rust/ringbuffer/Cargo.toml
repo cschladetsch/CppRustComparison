@@ -18,3 +18,7 @@ rand.workspace = true
 [[bench]]
 name = "ringbuffer_benchmark"
 harness = false
+
+[lib]
+# Criterion owns `cargo bench`; the libtest harness rejects Criterion flags such as --noplot
+bench = false

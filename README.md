@@ -3,7 +3,7 @@
 📖 [Docs & diagrams](https://cschladetsch.github.io/CppRustComparison/)
 
 
-A rigorous, measurement-based comparison of fundamental systems programming patterns in C++20 and Rust (stable).
+A rigorous, measurement-based comparison of fundamental systems programming patterns in C++23 and Rust (stable).
 
 See full [article](https://github.com/cschladetsch/CppRustComparison/blob/master/Article.md). 
 
@@ -38,11 +38,43 @@ See full [article](https://github.com/cschladetsch/CppRustComparison/blob/master
 └── README.md
 ```
 
+## Results
+
+One run on 30 November 2026: 4-core Intel Xeon @ 2.30 GHz (shared cloud VM), Ubuntu 24.04, g++ 13.3 `-O3 -march=native`, rustc 1.97 release. C++ uses Google Benchmark; Rust uses Criterion (1 s warm-up, 2 s measurement). Times are per operation; lower is better.
+
+| Benchmark | C++ | Rust |
+|-----------|----:|-----:|
+| SPSC ring buffer push (capacity 1024) | 0.97 ns | 1.38 ns |
+| SPSC ring buffer pop (capacity 4096) | 1.04 ns | 1.68 ns |
+| SPSC push+pop throughput (4096) | 13.4 ns | 24.7 ns |
+| SPSC cross-thread round trip (4096) | 138 ns | 237 ns |
+| MPMC queue push (4096) | 16.0 ns | 15.9 ns |
+| MPMC queue pop (4096) | 10.9 ns | 10.4 ns |
+| Atomic CAS, sequentially consistent | 8.6 ns | 9.1 ns |
+| Move a 1 KiB owned buffer | 2.35 ns | 1.36 ns |
+| Fixed-size pool allocate | 14.4 ns | 33.5 ns |
+| Arena: 100 allocations of 64 B | 321 ns | 826 ns |
+| Clean up 64 RAII resources | 2.78 µs | 4.31 µs |
+| Zero-copy split, 1024 fields | 6.24 µs | 9.36 µs |
+| Zero-copy CSV parse, 10,000 rows | 0.47 ms | 1.79 ms |
+| Allocating CSV parse, 10,000 rows | 5.59 ms | 7.78 ms |
+| Intern 10,000 strings | 86 µs | 891 µs |
+| Find all matches, 10,000 | 118 µs | 366 µs |
+| JSON path lookup | 73 ns | 342 ns |
+| Create a task / future | 14.9 ns | 55.3 ns |
+
+What this shows, and what it does not:
+
+- The lock-free primitives (MPMC queue, atomics) are within noise of each other, as you would expect from the same hardware instructions.
+- Single-threaded SPSC and allocator-heavy paths favour C++ by 1.5–2.5×. Moves favour Rust.
+- The larger gaps (interning, CSV, JSON path) are more likely differences between the two implementations than between the languages. The workloads mirror each other by name and shape but have not been audited line by line, so treat those rows as a prompt for investigation, not a verdict.
+- This is one run on a shared VM. Run `python scripts/run_benchmarks.py --all` on quiet hardware before quoting any number.
+
 ## Requirements
 
 ### C++
 - CMake 3.20+
-- GCC 12+ or Clang 15+ (C++20 support)
+- GCC 13+ or Clang 17+ (C++23: `std::expected`)
 - Google Benchmark
 - Valgrind (memory profiling)
 - perf (Linux profiling)

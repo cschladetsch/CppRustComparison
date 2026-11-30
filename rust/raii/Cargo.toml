@@ -17,3 +17,7 @@ tempfile = "3.10"
 [[bench]]
 name = "raii_benchmark"
 harness = false
+
+[lib]
+# Criterion owns `cargo bench`; the libtest harness rejects Criterion flags such as --noplot
+bench = false
